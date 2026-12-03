@@ -398,6 +398,8 @@ bool gstEncoder::buildLaunchStr()
 		// on element defaults for everything else, so the pipeline launches regardless of nvcodec
 		// plugin version (preset/rc-mode/zerolatency property names vary across versions).
 		ss << "bitrate=" << mOptions.bitRate / 1000 << " ";
+		// CBR with a 450 kbit VBV caps keyframe bursts (same size as the nvv4l2h264enc vbv-size below). 
+		ss << "rate-control=cbr vbv-buffer-size=450 ";
 	}
 	else if( mOptions.codecType == videoOptions::CODEC_CPU )
 	{
